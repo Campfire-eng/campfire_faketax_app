@@ -38,9 +38,7 @@ Until a workspace finishes onboarding FakeTax taxes everywhere, so the demo work
    so click **Promote** on the app page to make it live. For a private app that is immediate,
    with no review. The allowed domain, signing secret, slots and events are not versioned and
    take effect as soon as the manifest is saved.
-5. **Feature flag**: in Django admin (https://api.meetcampfire.com/admin), give the workspace the
-   `oauth_app_extensions` customer feature flag. Without it no slot shows and no event is sent.
-6. Run it:
+5. Run it:
 
    ```bash
    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -50,7 +48,7 @@ Until a workspace finishes onboarding FakeTax taxes everywhere, so the demo work
 
    Flask listens on 0.0.0.0 because Campfire calls the webhooks from inside Docker, where it
    rewrites `localhost` to `host.docker.internal`.
-7. **Connect**: click Connect on the app's connection page in Campfire (or **Login with Campfire**
+6. **Connect**: click Connect on the app's connection page in Campfire (or **Login with Campfire**
    at http://localhost:3999, which is the same OAuth flow). After the callback FakeTax asks Campfire which workspace the token
    belongs to (`GET /ca/api/v1/oauth-app-install/config` returns `customer_id`), writes its
    install config, and sends a new workspace through **onboarding**: pick the states with nexus
@@ -58,7 +56,7 @@ Until a workspace finishes onboarding FakeTax taxes everywhere, so the demo work
    and credit memo lines (`POST /ca/api/v1/custom-fields`, scope `custom_fields:write`). The last
    step returns you to Campfire: the Connect button carries `return_to`, which FakeTax only honours
    for Campfire's own origin.
-8. **Manage**: the connection page in Campfire shows **Manage in FakeTax**. It asks Campfire for
+7. **Manage**: the connection page in Campfire shows **Manage in FakeTax**. It asks Campfire for
    a signed link (`POST /ca/api/v1/oauth-apps/connections/<id>/manage-link`), whose `cf_ctx`
    token has `surface: "manage"` and no record. FakeTax verifies it once and opens the workspace's
    jurisdiction table: nexus, state and local rates, your overrides, and the tax codes.
